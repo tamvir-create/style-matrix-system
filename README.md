@@ -21,9 +21,6 @@ factory, where this information was spread across many Excel sheets.
 ## Tech stack
 Python, FastAPI, TinyDB, Ollama, HTML / CSS / JavaScript, Tailwind CSS, OpenPyXL
 
-## Screenshots
-(add 3-4 screenshots here: chat card, admin dashboard, Excel import)
-
 ## Run it
 See the setup steps below, or double-click `setup.bat`, then `run.bat`.
 
