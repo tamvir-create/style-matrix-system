@@ -1,0 +1,24 @@
+STYLE MATRIX SYSTEM - QUICK START (Windows laptop)
+==================================================
+
+1. Install Python 3.12 (64-bit) from https://www.python.org/downloads/windows/
+   IMPORTANT: tick "Add python.exe to PATH" on the first installer screen.
+
+2. (Optional, for the AI note under each card) install Ollama from
+   https://ollama.com/download/windows
+   The app works fully without it.
+
+3. Unzip this folder, for example to C:\StyleMatrix\
+   Double-click  setup.bat   (needs internet, one time only).
+
+4. Open the file  .env  with Notepad and change ADMIN_PASSWORD. Save it.
+
+5. Double-click  run.bat   - the browser opens at http://localhost:8000
+   Keep the black window open while you use the system.
+
+Chatbot : http://localhost:8000/
+Admin   : http://localhost:8000/admin
+          default login  admin / Admin@12345   (change it in .env!)
+
+Next time: just double-click run.bat.
+Full guide and troubleshooting: README.md

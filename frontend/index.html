@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style Matrix System</title>
+  <meta name="description" content="Find complete garment style information by typing or speaking a style name.">
+  <meta name="theme-color" content="#0a0f26">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <!-- Tailwind CSS: local copy first (works offline), CDN as a fallback -->
+  <script src="/static/vendor/tailwind.js"></script>
+  <script>if (!window.tailwind) document.write('<script src="https://cdn.tailwindcss.com"><\/script>');</script>
+  <script src="/static/js/tw-config.js"></script>
+  <link rel="stylesheet" href="/static/css/theme.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Style Matrix System home">
+      <span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><rect x="2" y="2" width="9" height="9" rx="2.5"/><rect x="13" y="2" width="9" height="9" rx="2.5" opacity=".55"/><rect x="2" y="13" width="9" height="9" rx="2.5" opacity=".55"/><rect x="13" y="13" width="9" height="9" rx="2.5"/></svg></span>
+      <span class="brand-text"><strong>Style Matrix System</strong><small>Garments production planning</small></span>
+    </a>
+    <div class="topbar-actions">
+      <span id="ai-pill" class="pill" title="Checking local AI..."><i class="dot"></i><span id="ai-text">Checking AI...</span></span>
+      <a href="/admin" class="btn btn-ghost btn-sm">Admin panel</a>
+    </div>
+  </header>
+
+  <main class="chat-main">
+    <section id="thread" class="thread" aria-live="polite" aria-label="Conversation">
+      <div id="welcome" class="welcome">
+        <h1>Which style do you need today?</h1>
+        <p>Type or say a style name. Partial names work, and capitals, spaces and dashes do not matter.
+           You get every detail stored for that style, and anything not stored is clearly marked as missing.</p>
+        <p class="chips-label" id="chips-label" hidden>Recently updated styles</p>
+        <div class="chips" id="welcome-chips"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="composer-wrap">
+    <form id="composer" class="composer glass" autocomplete="off">
+      <button type="button" id="mic" class="icon-btn" aria-label="Search by voice" title="Search by voice">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
+      </button>
+      <input id="q" type="text" maxlength="200" placeholder="Type a style name, e.g. POLO-2041" aria-label="Style name" enterkeyhint="search">
+      <select id="voice-lang" class="lang-select" aria-label="Voice language" title="Voice language">
+        <option value="en-US">English</option>
+        <option value="bn-BD">বাংলা</option>
+      </select>
+      <button type="submit" id="send" class="btn btn-primary">Search</button>
+    </form>
+    <p id="hint" class="hint">Voice search uses your browser's speech service. Typing always works.</p>
+  </footer>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/chat.js"></script>
+</body>
+</html>

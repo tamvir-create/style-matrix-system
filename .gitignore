@@ -1,0 +1,10 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+data/style_matrix_db.json
+data/.secret_key
+data/backups/*.json
+data/uploads/*
+!data/uploads/.gitkeep
+frontend/static/vendor/tailwind.js

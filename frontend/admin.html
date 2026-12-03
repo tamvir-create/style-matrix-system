@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Style Matrix System</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a0f26">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <script src="/static/vendor/tailwind.js"></script>
+  <script>if (!window.tailwind) document.write('<script src="https://cdn.tailwindcss.com"><\/script>');</script>
+  <script src="/static/js/tw-config.js"></script>
+  <link rel="stylesheet" href="/static/css/theme.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ================= LOGIN ================= -->
+  <section id="login-view" class="login-wrap" hidden>
+    <div class="login-card glass">
+      <a class="brand" href="/">
+        <span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><rect x="2" y="2" width="9" height="9" rx="2.5"/><rect x="13" y="2" width="9" height="9" rx="2.5" opacity=".55"/><rect x="2" y="13" width="9" height="9" rx="2.5" opacity=".55"/><rect x="13" y="13" width="9" height="9" rx="2.5"/></svg></span>
+        <span class="brand-text"><strong>Style Matrix System</strong><small>Admin panel</small></span>
+      </a>
+      <h1>Sign in</h1>
+      <p class="sub">Only the admin can add, edit or delete styles.</p>
+      <form id="login-form" class="login-form">
+        <div id="login-error" class="form-error" role="alert" hidden></div>
+        <div class="field"><label for="login-user">Username</label>
+          <input id="login-user" class="input" autocomplete="username" required></div>
+        <div class="field"><label for="login-pass">Password</label>
+          <input id="login-pass" class="input" type="password" autocomplete="current-password" required></div>
+        <button class="btn btn-primary" type="submit" id="login-btn">Sign in</button>
+        <a href="/" class="btn btn-ghost">Back to chatbot</a>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= APP ================= -->
+  <div id="app-view" class="admin-shell" hidden>
+    <aside id="sidebar" class="sidebar">
+      <a class="brand" href="/">
+        <span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><rect x="2" y="2" width="9" height="9" rx="2.5"/><rect x="13" y="2" width="9" height="9" rx="2.5" opacity=".55"/><rect x="2" y="13" width="9" height="9" rx="2.5" opacity=".55"/><rect x="13" y="13" width="9" height="9" rx="2.5"/></svg></span>
+        <span class="brand-text"><strong>Style Matrix</strong><small>Admin panel</small></span>
+      </a>
+      <nav class="nav" aria-label="Admin sections">
+        <button data-view="dashboard" class="active">Dashboard</button>
+        <button data-view="styles">Styles</button>
+        <button data-view="io">Excel import / export</button>
+        <button data-view="duplicates">Duplicates <span id="dup-count" class="count" hidden></span></button>
+      </nav>
+      <div class="sidebar-foot">
+        <span id="who"></span>
+        <a class="btn btn-ghost btn-sm" href="/">Open chatbot</a>
+        <button class="btn btn-ghost btn-sm" id="logout-btn" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <div>
+      <div class="mobile-bar">
+        <button class="icon-btn" id="menu-btn" aria-label="Open menu" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <strong>Style Matrix Admin</strong><span style="width:44px"></span>
+      </div>
+
+      <main class="admin-main">
+        <div id="banners"></div>
+
+        <!-- Dashboard -->
+        <section id="view-dashboard" data-view-panel>
+          <div class="page-head"><div><h1>Dashboard</h1><p>A quick look at your style database.</p></div>
+            <button class="btn btn-primary" data-action="add" type="button">Add style</button></div>
+          <div id="dash-body"><div class="skeleton" style="width:60%"></div></div>
+        </section>
+
+        <!-- Styles -->
+        <section id="view-styles" data-view-panel hidden>
+          <div class="page-head"><div><h1>Styles</h1><p>Search, add, edit and delete style records.</p></div>
+            <button class="btn btn-primary" data-action="add" type="button">Add style</button></div>
+          <div class="toolbar">
+            <input id="search" class="input search" type="search" placeholder="Search by style, buyer, category or fabric" aria-label="Search styles">
+          </div>
+          <div class="glass table-wrap">
+            <table class="data">
+              <thead><tr>
+                <th></th>
+                <th data-sort="style_name">Style</th>
+                <th data-sort="buyer">Buyer</th>
+                <th data-sort="days_left">Delivery</th>
+                <th class="num" data-sort="order_qty">Order qty</th>
+                <th class="num" data-sort="balance_qty">Balance</th>
+                <th class="num" data-sort="hourly_output">PCS / hour</th>
+                <th>Data</th><th></th></tr></thead>
+              <tbody id="styles-body"></tbody>
+            </table>
+          </div>
+          <div class="pager"><span id="pager-info"></span>
+            <span class="flex gap-2"><button class="btn btn-ghost btn-sm" id="prev-btn" type="button">Previous</button>
+              <button class="btn btn-ghost btn-sm" id="next-btn" type="button">Next</button></span></div>
+        </section>
+
+        <!-- Import / export -->
+        <section id="view-io" data-view-panel hidden>
+          <div class="page-head"><div><h1>Excel import / export</h1><p>Move style records in and out of Excel (.xlsx).</p></div></div>
+          <div class="io-grid">
+            <div class="glass panel">
+              <h2>Export</h2>
+              <p class="field-hint" style="font-size:14px;color:var(--muted)">Download every style as an Excel file. Use it as a backup or to edit many rows at once.</p>
+              <div class="flex gap-2 flex-wrap" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn btn-primary" id="export-btn" type="button">Export all styles</button>
+                <button class="btn btn-ghost" id="template-btn" type="button">Download blank template</button>
+              </div>
+            </div>
+            <div class="glass panel">
+              <h2>Import</h2>
+              <label class="dropzone" id="dropzone" for="import-file">
+                <strong id="drop-title">Choose an Excel file or drop it here</strong>
+                <span class="field-hint">.xlsx up to 10 MB. Only "Style Name" is required.</span>
+                <input type="file" id="import-file" accept=".xlsx">
+              </label>
+              <div class="radio-row">
+                <label><input type="radio" name="mode" value="skip" checked><span><b>Skip existing styles</b><br><span class="field-hint">Safe: only new styles are added.</span></span></label>
+                <label><input type="radio" name="mode" value="update"><span><b>Update existing styles</b><br><span class="field-hint">Filled cells replace stored values. Empty cells change nothing.</span></span></label>
+              </div>
+              <button class="btn btn-primary" id="import-btn" type="button" disabled>Import file</button>
+            </div>
+          </div>
+          <div id="import-report" class="glass panel" style="margin-top:16px" hidden></div>
+        </section>
+
+        <!-- Duplicates -->
+        <section id="view-duplicates" data-view-panel hidden>
+          <div class="page-head"><div><h1>Duplicate styles</h1>
+            <p>Style names are compared ignoring capitals, spaces and dashes, so "POLO-2041" and "polo 2041" count as the same style.</p></div>
+            <button class="btn btn-ghost" id="rescan-btn" type="button">Scan again</button></div>
+          <div id="dup-body"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= ADD / EDIT MODAL ================= -->
+  <div id="form-modal" class="modal-back" hidden>
+    <form class="modal glass" id="style-form" novalidate role="dialog" aria-modal="true" aria-labelledby="form-title">
+      <h2 id="form-title">Add style</h2>
+      <div id="form-error" class="form-error" role="alert" style="margin-top:12px" hidden></div>
+      <div class="form-grid">
+        <div class="field full"><label for="f-style_name">Style name *</label>
+          <input class="input" id="f-style_name" name="style_name" maxlength="80" required placeholder="e.g. POLO-2041">
+          <span class="field-error" data-err="style_name"></span></div>
+        <div class="field"><label for="f-category">Style category</label>
+          <input class="input" id="f-category" name="category" maxlength="60" placeholder="e.g. Polo Shirt">
+          <span class="field-error" data-err="category"></span></div>
+        <div class="field"><label for="f-buyer">Buyer name</label>
+          <input class="input" id="f-buyer" name="buyer" maxlength="80">
+          <span class="field-error" data-err="buyer"></span></div>
+        <div class="field"><label for="f-smv">SMV</label>
+          <input class="input" id="f-smv" name="smv" inputmode="decimal" placeholder="e.g. 11.8">
+          <span class="field-error" data-err="smv"></span></div>
+        <div class="field"><label for="f-fabric_type">Fabric type</label>
+          <input class="input" id="f-fabric_type" name="fabric_type" maxlength="120" placeholder="e.g. Single Jersey 160 GSM">
+          <span class="field-error" data-err="fabric_type"></span></div>
+        <div class="field"><label for="f-pcd">PCD</label>
+          <input class="input" id="f-pcd" name="pcd" type="date">
+          <span class="field-error" data-err="pcd"></span></div>
+        <div class="field"><label for="f-delivery_date">Delivery date</label>
+          <input class="input" id="f-delivery_date" name="delivery_date" type="date">
+          <span class="field-error" data-err="delivery_date"></span></div>
+        <div class="field"><label for="f-order_qty">Order quantity (PCS)</label>
+          <input class="input" id="f-order_qty" name="order_qty" inputmode="numeric">
+          <span class="field-error" data-err="order_qty"></span></div>
+        <div class="field"><label for="f-balance_qty">Balance quantity (PCS)</label>
+          <input class="input" id="f-balance_qty" name="balance_qty" inputmode="numeric">
+          <span class="field-error" data-err="balance_qty"></span></div>
+        <div class="field"><label for="f-hourly_output">Approx. hourly output (PCS)</label>
+          <input class="input" id="f-hourly_output" name="hourly_output" inputmode="numeric">
+          <span class="field-error" data-err="hourly_output"></span></div>
+        <div class="field"><label for="f-daily_target">Daily production target (PCS)</label>
+          <input class="input" id="f-daily_target" name="daily_target" inputmode="numeric">
+          <span class="field-error" data-err="daily_target"></span></div>
+        <div class="field"><label for="f-monthly_target">Monthly production target (PCS)</label>
+          <input class="input" id="f-monthly_target" name="monthly_target" inputmode="numeric">
+          <span class="field-error" data-err="monthly_target"></span></div>
+        <div class="field full targets-row">
+          <button class="btn btn-ghost btn-sm" type="button" id="auto-targets">Fill daily and monthly targets from hourly output</button>
+          <span class="field-hint" id="auto-hint"></span></div>
+        <div class="field full"><label for="f-notes">Additional notes</label>
+          <textarea class="textarea" id="f-notes" name="notes" maxlength="2000"></textarea>
+          <span class="field-error" data-err="notes"></span></div>
+        <div class="field full"><span class="label">Style image</span>
+          <div class="image-edit">
+            <div class="preview" id="img-preview">No image</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <input type="file" id="f-image" accept="image/png,image/jpeg,image/webp,image/gif">
+              <button type="button" class="btn btn-ghost btn-sm" id="img-remove" hidden>Remove image</button>
+              <span class="field-hint">JPG, PNG, WEBP or GIF, up to 5 MB.</span>
+            </div></div></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="form-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="form-save">Save style</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ================= CONFIRM MODAL ================= -->
+  <div id="confirm-modal" class="modal-back" hidden>
+    <div class="modal small glass" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Are you sure?</h2>
+      <p id="confirm-text" style="margin-top:10px;color:var(--muted)"></p>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="confirm-no">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-yes">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>
