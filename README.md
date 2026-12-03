@@ -26,3 +26,11 @@ Python, FastAPI, TinyDB, Ollama, HTML / CSS / JavaScript, Tailwind CSS, OpenPyXL
 
 ## Run it
 See the setup steps below, or double-click `setup.bat`, then `run.bat`.
+
+## Screenshots
+
+![Style card](doc/screenshoot/01-chat-style-card.png)
+![Admin styles table](doc/screenshoot/02-admin-styles-table.png)
+![Admin dashboard](doc/screenshoot/03-admin-dashboard.png)
+![Inputed styles](doc/screenshoot/4.%20Inputed%20Styles.png)
+![Excel import and export](doc/screenshoot/5.%20Excel%20file%20export%20inport.png)
