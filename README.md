@@ -21,14 +21,12 @@ factory, where this information was spread across many Excel sheets.
 ## Tech stack
 Python, FastAPI, TinyDB, Ollama, HTML / CSS / JavaScript, Tailwind CSS, OpenPyXL
 
-## Run it
-See the setup steps below, or double-click `setup.bat`, then `run.bat`.
+.bat`.
 
 ## Demo Video
 
-[![Watch the demo](https://img.youtube.com/vi/djHoSbkaJ9c/maxresdefault.jpg)](https://youtu.be/djHoSbkaJ9c)
+https://youtu.be/FqVqnhJpD1s
 
-[Watch the demo on YouTube](https://youtu.be/djHoSbkaJ9c)
 
 
 ## Screenshots
