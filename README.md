@@ -25,12 +25,6 @@ Python, FastAPI, TinyDB, Ollama, HTML / CSS / JavaScript, Tailwind CSS, OpenPyXL
 
 ## Demo Video
 
-# Hi, I'm Tamvirul 👋
-Learning AI chatbot development. Aspiring AI Engineer.
-
-## Featured Project
-
-### Style Matrix System
 
 [Demo Video](https://youtu.be/djHoSbkaJ9c) | [Source Code](https://github.com/tamvir-create/style-matrix-system)
 
