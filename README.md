@@ -19,17 +19,15 @@ factory, where this information was spread across many Excel sheets.
 - Automated tests with pytest
 
 ## Tech stack
-Python, FastAPI, TinyDB, Ollama, HTML / CSS / JavaScript, Tailwind CSS, OpenPyXL
-
-.bat`.
-
-## Demo Video
-
-
-[Demo Video](https://youtu.be/djHoSbkaJ9c) | [Source Code](https://github.com/tamvir-create/style-matrix-system)
+Python, FastAPI, TinyDB, Ollama, HTML / CSS / JavaScript, Tailwind CSS, OpenPyXL.
 
 
 
+## Demo video
+
+[![Watch the video on YouTube](https://img.youtube.com/vi/djHoSbkaJ9c/hqdefault.jpg)](https://www.youtube.com/watch?v=djHoSbkaJ9c)
+
+[Source Code](https://github.com/tamvir-create/style-matrix-system)
 
 ## Screenshots
 
